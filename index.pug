@@ -1,28 +1,71 @@
+mixin icon(name)
+  svg.icon(aria-hidden='true', focusable='false')
+    use(href='#i-' + name)
+
 doctype html
 html(lang='en-US')
   head
     title= title
+    meta(name='viewport', content='width=device-width, initial-scale=1')
     link(rel='stylesheet', href='styles.css')
     link(rel='shortcut icon' type='image/png' sizes="196x196" href='favicon.png')
 
   body
+    //- Icons follow the brand icon rules: 16×16 grid, 1.5 stroke, single colour (currentColor)
+    svg(xmlns='http://www.w3.org/2000/svg', style='display: none')
+      symbol#i-repo(viewBox='0 0 16 16')
+        path(d='M3.25 12.75v-9.5a1.5 1.5 0 0 1 1.5-1.5h8v10h-8a1.5 1.5 0 0 0 0 3h8')
+      symbol#i-edit(viewBox='0 0 16 16')
+        path(d='M10.5 2.25l3.25 3.25-8.25 8.25H2.25V10.5z M8.75 4l3.25 3.25')
+      symbol#i-calendar(viewBox='0 0 16 16')
+        path(d='M2.25 3.25h11.5v10.5H2.25z M2.25 6.75h11.5 M5.25 1.25v3.5 M10.75 1.25v3.5')
+      symbol#i-code(viewBox='0 0 16 16')
+        path(d='M5.5 4.25L1.75 8l3.75 3.75 M10.5 4.25L14.25 8l-3.75 3.75')
+      symbol#i-org(viewBox='0 0 16 16')
+        circle(cx='5.5', cy='5.25', r='2.25')
+        path(d='M1.75 13.75a3.75 3.75 0 0 1 7.5 0')
+        circle(cx='11.25', cy='5.75', r='1.75')
+        path(d='M10.75 9.6a3.25 3.25 0 0 1 3.5 3.15')
+      symbol#i-text(viewBox='0 0 16 16')
+        path(d='M2 3.75h12 M2 8h12 M2 12.25h7.5')
+      symbol#i-page(viewBox='0 0 16 16')
+        path(d='M3.25 1.75h6.5l3 3v9.5h-9.5z M9.75 1.75V4.75h3')
+      symbol#i-user(viewBox='0 0 16 16')
+        circle(cx='8', cy='5.25', r='2.75')
+        path(d='M2.75 14.25a5.25 5.25 0 0 1 10.5 0')
+      symbol#i-arrow(viewBox='0 0 16 16')
+        path(d='M5 3.75h7.25V11 M12.25 3.75l-8.5 8.5')
+
     header
       nav
-        img(src='logo.svg')
+        img(src='logo.svg', alt='Mozilla')
         ul
           li
-            a(href='https://github.com/mozillach/mozilla-watcher/') Contribute
+            a(href='https://github.com/mozillach/mozilla-watcher/')
+              | Contribute
+              +icon('arrow')
 
     .container
-      .col
-        h2#repos Newest Repositories
+      .col.section-repos
+        h2#repos
+          span.badge
+            +icon('repo')
+          | Newest repositories
         table
           thead
             tr
-              th Created
-              th Name
-              th Organization
-              th Description
+              th
+                +icon('calendar')
+                | Created
+              th
+                +icon('code')
+                | Name
+              th
+                +icon('org')
+                | Organization
+              th
+                +icon('text')
+                | Description
           tbody
             each repo in repos
               tr
@@ -37,14 +80,23 @@ html(lang='en-US')
                     = repo.org
                 td= repo.description
 
-      .col
-        h2#wiki Latest Wiki edits
+      .col.section-wiki
+        h2#wiki
+          span.badge
+            +icon('edit')
+          | Latest wiki edits
         table
           thead
             tr
-              th Changed on
-              th Title
-              th User
+              th
+                +icon('calendar')
+                | Changed on
+              th
+                +icon('page')
+                | Title
+              th
+                +icon('user')
+                | User
           tbody
             each edit in wikiEdits
               tr
