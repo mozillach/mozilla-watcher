@@ -1,16 +1,53 @@
+/*
+ * Styles follow the Mozilla brand guidelines (Visual Elements):
+ * https://brand.mozilla.com/document/231#/-/color
+ *
+ * - Primary palette: ~45% Black, ~45% White, ~10% Green as a pop.
+ * - Typography is always Strong Black or Strong White, never colored.
+ * - Green is reserved for calls to action, highlights and focus areas.
+ * - Mozilla Headline for headlines (24pt+), Mozilla Text for everything else.
+ * - Icons: 16×16 grid, 1.5 stroke, Strong Black or Strong White only.
+ */
+
 @font-face {
-  font-family: "MozillaHeadlineSemiBold";
-  src: url("fonts/MozillaHeadline-SemiBold.woff2");
+  font-family: "Mozilla Headline";
+  src: url("fonts/MozillaHeadline-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'MozillaText';
-  src: url('fonts/MozillaText-Regular.woff2') format('woff2');
+  font-family: "Mozilla Text";
+  src: url("fonts/MozillaText-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mozilla Text";
+  src: url("fonts/MozillaText-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
 
 :root {
-  --brand-color: #d6ffcd;
-  --link-color: #000;
+  /* Primary palette */
+  --moz-white: #fafafa;
+  --moz-strong-white: #fff;
+  --moz-black: #161616;
+  --moz-strong-black: #000;
+  --moz-green: #00d230;
+
+  /* Tertiary greys, used only for hairlines */
+  --moz-grey-plus-1: #e8e8e8;
+
+  --font-headline: "Mozilla Headline", serif;
+  --font-text: "Mozilla Text", sans-serif;
+
+  --gutter: 30px;
 }
 
 html {
@@ -19,123 +56,243 @@ html {
 }
 
 body {
-  font-size: 0.9rem;
-  font-family: 'MozillaTextSemiBold', sans-serif;
-  margin: 0px;
-  color: #4D4E53;
-  background-color: #FFF;
-  line-height: 1.2rem;
+  margin: 0;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--moz-strong-black);
+  background-color: var(--moz-white);
 }
 
-h1 {
-  margin-top: 30px;
-  text-align: center;
-}
+/* Icons */
 
-h2 {
+.icon {
   display: inline-block;
-  font-family: 'MozillaHeadlineSemiBold', serif;
-  font-size: 3rem;
-  margin-top: 50px;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  vertical-align: -3px;
 }
 
-.col {
-  min-width: 47vw;
-  max-width: 47vw;
-}
-
-table {
-  border-collapse: collapse;
-  margin-bottom: 15px;
-  width: 100%;
-}
-
-tr {
-  border-bottom: 1px solid #e7e5e2;
-}
-
-th tr {
-  border-bottom: 0px;
-}
-
-table td, table th {
-  padding-inline: 5px;
-  padding-block: 10px;
-}
-
-th {
-  text-align: left;
-  background-color: var(--brand-color);
-}
-
-a {
-  color: var(--link-color);
-  text-decoration: none;
-}
-
-a:hover, a:visited {
-  text-decoration: underline;
-}
+/* Header: white with Strong Black type and logo, framed by a thin green rule */
 
 header {
-  height: 50px;
+  background-color: var(--moz-white);
+  color: var(--moz-strong-black);
+  border-bottom: 4px solid var(--moz-green);
 }
 
 nav {
   display: flex;
-  flex-direction: row;
-  min-height: 100%;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 30px;
-  box-shadow:
-    0 0 6px 1px rgba(29,17,51,.04),
-    0 0 8px 2px rgba(9,32,77,.12),
-    0 0 5px -3px rgba(29,17,51,.12);
+  min-height: 64px;
+  padding-inline: var(--gutter);
 }
 
 nav img {
+  display: block;
   height: 24px;
 }
 
 nav ul {
-  display: inline-flex;
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
   list-style-type: none;
-  padding-left: 0px;
 }
 
-nav ul li {
-  margin-right: 50px;
-  font-size: 1.1em;
-}
-
-nav ul li:last-child {
-  margin-right: 0px;
-}
-
-nav a, nav a:hover, nav a:visited {
+nav a,
+nav a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: inherit;
+  font-weight: 600;
 }
+
+
+/* Layout */
 
 .container {
-  padding: 0px 30px 30px 30px;
   display: flex;
   justify-content: space-between;
+  gap: var(--gutter);
+  padding: 0 var(--gutter) var(--gutter);
 }
 
-@media only screen and (max-device-width : 1100px) {
-  .col {
-    min-width: 100%;
-    max-width: 100%;
-  }
+.col {
+  flex: 1 1 0;
+  min-width: 0;
+}
 
+/* Headlines: Mozilla Headline, 90% line height, sentence case, left aligned */
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  margin: 56px 0 32px;
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 3rem;
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+
+h2 .badge {
+  display: flex;
+}
+
+h2 .icon {
+  width: 40px;
+  height: 40px;
+}
+
+/* A short green bar under each headline as a small pop of colour */
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -12px;
+  width: 64px;
+  height: 4px;
+  background-color: var(--moz-green);
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  margin-bottom: 16px;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  padding-block: 10px;
+  padding-inline: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Long unbroken strings (e.g. URLs) in descriptions must not widen the table */
+table td:last-child {
+  overflow-wrap: anywhere;
+}
+
+#repos + table {
+  table-layout: fixed;
+}
+
+#repos + table th:nth-child(1) { width: 19%; }
+#repos + table th:nth-child(2) { width: 23%; }
+#repos + table th:nth-child(3) { width: 23%; }
+#repos + table th:nth-child(4) { width: 35%; }
+
+#repos + table td {
+  overflow-wrap: anywhere;
+}
+
+table th:first-child,
+table td:first-child {
+  padding-inline-start: 0;
+}
+
+th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th .icon {
+  margin-inline-end: 6px;
+}
+
+thead tr {
+  border-bottom: 2px solid var(--moz-strong-black);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--moz-grey-plus-1);
+}
+
+td time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links: Strong Black text, never colored */
+
+a,
+a:visited {
+  color: var(--moz-strong-black);
+  text-decoration: none;
+}
+
+/* Text stays Strong Black; only the underline picks up the green */
+a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--moz-green);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--moz-strong-black);
+  outline-offset: 2px;
+}
+
+@media only screen and (max-width: 1100px) {
   .container {
     flex-direction: column;
+    gap: 0;
   }
 }
 
-@media only screen and (max-device-width : 768px) {
-  header {
+@media only screen and (max-width: 768px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  h2 {
+    gap: 12px;
+    font-size: 2.25rem;
+  }
+
+  h2 .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  th {
+    white-space: normal;
+  }
+
+  th .icon {
     display: none;
   }
+
+  /* 13px is the brand's minimum digital body size */
+  table {
+    font-size: 0.8125rem;
+  }
+
+  table th,
+  table td {
+    padding-inline: 4px;
+  }
+
+  #repos + table th:nth-child(1) { width: 20%; }
+  #repos + table th:nth-child(2) { width: 25%; }
+  #repos + table th:nth-child(3) { width: 26%; }
+  #repos + table th:nth-child(4) { width: 29%; }
 }
